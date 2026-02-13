@@ -48,18 +48,13 @@ sequenceDiagram
 
     V->>S: procesar_pedido()
     S->>B: para_cliente()
-
-    loop por cada producto
-        S->>B: agregar_producto()
-    end
-
+    S->>B: agregar_producto()
     S->>B: build()
-    B-->>S: pedido construido
-
+    B-->>S: pedido_construido
     S->>P: calcular_total()
     S->>P: confirmar_pedido()
+    S-->>V: pedido_creado
 
-    S-->>V: pedido creado
 
 
 ---
