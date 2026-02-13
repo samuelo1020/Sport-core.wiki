@@ -1,6 +1,6 @@
 # Implementación del Patrón Creacional – SportCore
 
-## 📌 Contexto
+##  Contexto
 
 En el sistema SportCore, el proceso de creación de un Pedido implica múltiples pasos:
 
@@ -15,7 +15,7 @@ Debido a esta complejidad, se decidió implementar el patrón creacional **Build
 
 ---
 
-## 🎯 Objetivo del Patrón
+##  Objetivo del Patrón
 
 Separar la lógica de construcción del objeto Pedido del flujo de la Vista y del Servicio, garantizando:
 
@@ -52,9 +52,9 @@ flowchart TD
 ```
 ---
 
-## 🔍 Flujo Detallado
+##  Flujo Detallado
 
-### 1️⃣ Vista (ProcesarPedidoView)
+###  Vista (ProcesarPedidoView)
 
 Responsabilidad:
 - Recibir datos del cliente.
@@ -65,7 +65,7 @@ No contiene lógica de negocio.
 
 ---
 
-### 2️⃣ Service Layer (PedidoService)
+###  Service Layer (PedidoService)
 
 Responsabilidad:
 - Orquestar el caso de uso.
@@ -79,7 +79,7 @@ Actúa como coordinador del proceso.
 
 ---
 
-### 3️⃣ Builder (PedidoBuilder)
+###  Builder (PedidoBuilder)
 
 Responsabilidad:
 - Construir el Pedido paso a paso.
@@ -92,7 +92,7 @@ Implementa una construcción controlada del objeto complejo.
 
 ---
 
-## 🧠 Justificación Técnica
+##  Justificación Técnica
 
 El objeto Pedido es considerado complejo porque:
 
@@ -110,7 +110,7 @@ El uso del patrón Builder permite:
 
 ---
 
-## ✅ Beneficios Obtenidos
+##  Beneficios Obtenidos
 
 - Separación clara entre capas.
 - Bajo acoplamiento.
@@ -121,7 +121,7 @@ El uso del patrón Builder permite:
 
 ---
 
-## 📌 Conclusión
+##  Conclusión
 
 La implementación del patrón creacional Builder en SportCore permite gestionar adecuadamente la construcción del Pedido, evitando que la Vista o el Servicio asuman responsabilidades que no les corresponden.
 
