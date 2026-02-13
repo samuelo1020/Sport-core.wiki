@@ -38,28 +38,29 @@ El flujo de interacción entre componentes es el siguiente:
 ---
 
 ## 🔄 Diagrama de Interacción
-+--------------------------+
-| ProcesarPedidoView |
-| (Capa de Interfaz) |
-+--------------------------+
-|
-v
-+--------------------------+
-| PedidoService |
-| (Capa de Aplicación) |
-+--------------------------+
-|
-v
-+--------------------------+
-| PedidoBuilder |
-| (Patrón Builder) |
-+--------------------------+
-|
-v
-+--------------------------+
-| Pedido |
-| (Entidad Dominio) |
-+--------------------------+
+
+```mermaid
+sequenceDiagram
+    participant V as ProcesarPedidoView
+    participant S as PedidoService
+    participant B as PedidoBuilder
+    participant P as Pedido
+
+    V->>S: procesar_pedido(cliente_id, items)
+    S->>B: para_cliente(cliente_id)
+    
+    loop Por cada producto
+        S->>B: agregar_producto(producto, cantidad)
+    end
+
+    S->>B: build()
+    B->>P: crear Pedido válido
+    B-->>S: Pedido construido
+
+    S->>P: calcular_total()
+    S->>P: confirmar_pedido()
+
+    S-->>V: Pedido creado
 
 ---
 
