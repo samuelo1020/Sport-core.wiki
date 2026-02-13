@@ -39,6 +39,8 @@ El flujo de interacción entre componentes es el siguiente:
 
 ## 🔄 Diagrama de Interacción
 
+## Diagrama de Interacción
+
 ```mermaid
 sequenceDiagram
     participant V as ProcesarPedidoView
@@ -54,8 +56,6 @@ sequenceDiagram
     S->>P: calcular_total()
     S->>P: confirmar_pedido()
     S-->>V: pedido_creado
-
-
 
 ---
 
