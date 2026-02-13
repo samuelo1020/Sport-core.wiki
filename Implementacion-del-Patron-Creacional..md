@@ -37,25 +37,20 @@ El flujo de interacción entre componentes es el siguiente:
 
 ---
 
-## 🔄 Diagrama de Interacción
 
 ## Diagrama de Interacción
 
 ```mermaid
-sequenceDiagram
-    participant V as ProcesarPedidoView
-    participant S as PedidoService
-    participant B as PedidoBuilder
-    participant P as Pedido
+flowchart TD
+    V[ProcesarPedidoView<br/>Capa de Interfaz]
+    S[PedidoService<br/>Capa de Aplicación]
+    B[PedidoBuilder<br/>Patrón Creacional]
+    P[Pedido<br/>Entidad de Dominio]
 
-    V->>S: procesar_pedido()
-    S->>B: para_cliente()
-    S->>B: agregar_producto()
-    S->>B: build()
-    B-->>S: pedido_construido
-    S->>P: calcular_total()
-    S->>P: confirmar_pedido()
-    S-->>V: pedido_creado
+    V --> S
+    S --> B
+    B --> P
+
 
 ---
 
