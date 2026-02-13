@@ -1,182 +1,140 @@
-📘 Wiki – SportCore
+# Implementación del Patrón Creacional – SportCore
 
-Copia TODO lo siguiente en tu Wiki:
+## 📌 Contexto
 
-🏆 SportCore – Arquitectura de Software
-1. Business Case
-📌 Nombre del proyecto
+En el sistema SportCore, el proceso de creación de un Pedido implica múltiples pasos:
 
-SportCore
+- Asociar un cliente
+- Agregar múltiples productos
+- Crear detalles de pedido
+- Validar que el pedido tenga al menos un producto
+- Calcular el total
+- Confirmar el pedido
 
-🎯 Nicho de mercado
+Debido a esta complejidad, se decidió implementar el patrón creacional **Builder** para encapsular la construcción del objeto Pedido.
 
-SportCore es un marketplace especializado en productos deportivos enfocados en fútbol y entrenamiento funcional, dirigido a personas que practican deporte de manera amateur y semiprofesional.
+---
 
-El proyecto evita ser una tienda genérica y se centra en un nicho con necesidades específicas: disponibilidad real, stock actualizado y compra confiable.
+## 🎯 Objetivo del Patrón
 
-2. Propuesta de Valor
-Problema identificado
+Separar la lógica de construcción del objeto Pedido del flujo de la Vista y del Servicio, garantizando:
 
-Los deportistas suelen tener dificultades para:
+- Bajo acoplamiento
+- Mayor mantenibilidad
+- Construcción paso a paso
+- Validación antes de persistencia
 
-Encontrar productos específicos para su disciplina
+---
 
-Verificar disponibilidad real
+## 🏗 Arquitectura Aplicada
 
-Comprar con confianza
+El flujo de interacción entre componentes es el siguiente:
 
-Gestionar pedidos de forma clara
+1. La Vista recibe la solicitud HTTP.
+2. La Vista delega el procesamiento al PedidoService.
+3. El Servicio utiliza el PedidoBuilder para construir el objeto Pedido.
+4. El Builder crea el Pedido de manera controlada y lo persiste solo cuando es válido.
 
-Solución
+---
 
-SportCore centraliza:
+## 🔄 Diagrama de Interacción
++--------------------------+
+| ProcesarPedidoView |
+| (Capa de Interfaz) |
++--------------------------+
+|
+v
++--------------------------+
+| PedidoService |
+| (Capa de Aplicación) |
++--------------------------+
+|
+v
++--------------------------+
+| PedidoBuilder |
+| (Patrón Builder) |
++--------------------------+
+|
+v
++--------------------------+
+| Pedido |
+| (Entidad Dominio) |
++--------------------------+
 
-Consulta de productos
+---
 
-Verificación de inventario en tiempo real
+## 🔍 Flujo Detallado
 
-Procesamiento seguro de pago
+### 1️⃣ Vista (ProcesarPedidoView)
 
-Confirmación automática de pedido
+Responsabilidad:
+- Recibir datos del cliente.
+- Instanciar el PedidoService.
+- Retornar la respuesta HTTP.
 
-3. Flujo Transaccional
+No contiene lógica de negocio.
 
-El sistema implementa un flujo completo:
+---
 
-Identificación del cliente
+### 2️⃣ Service Layer (PedidoService)
 
-Selección de productos
+Responsabilidad:
+- Orquestar el caso de uso.
+- Validar disponibilidad de inventario.
+- Invocar el Builder.
+- Calcular total.
+- Procesar pago.
+- Confirmar pedido.
 
-Verificación de inventario
+Actúa como coordinador del proceso.
 
-Construcción del pedido
+---
 
-Cálculo del total
+### 3️⃣ Builder (PedidoBuilder)
 
-Procesamiento del pago
+Responsabilidad:
+- Construir el Pedido paso a paso.
+- Agregar productos.
+- Crear DetallePedido.
+- Validar que el pedido tenga al menos un producto.
+- Persistir el Pedido cuando es válido.
 
-Confirmación del pedido
+Implementa una construcción controlada del objeto complejo.
 
-Esto garantiza una lógica de negocio suficientemente compleja para el desarrollo del semestre.
+---
 
-🧩 4. Modelo de Dominio
-Entidades Core
+## 🧠 Justificación Técnica
 
-Cliente
+El objeto Pedido es considerado complejo porque:
 
-Producto
+- Contiene múltiples DetallePedido.
+- Requiere validaciones antes de guardarse.
+- Involucra reglas de negocio.
+- No puede existir vacío.
 
-Categoria
+El uso del patrón Builder permite:
 
-Inventario
+- Evitar constructores con múltiples parámetros.
+- Encapsular la lógica de construcción.
+- Cumplir el principio de Responsabilidad Única.
+- Facilitar futuras extensiones del proceso de creación.
 
-Pedido
+---
 
-DetallePedido
+## ✅ Beneficios Obtenidos
 
-Relaciones
+- Separación clara entre capas.
+- Bajo acoplamiento.
+- Código más limpio.
+- Mejor mantenibilidad.
+- Arquitectura preparada para evolución futura.
+- Cumplimiento de principios SOLID.
 
-Un Cliente puede tener muchos Pedidos (1:N)
+---
 
-Un Pedido contiene muchos DetallePedido (1:N)
+## 📌 Conclusión
 
-Un Producto pertenece a una Categoria (N:1)
+La implementación del patrón creacional Builder en SportCore permite gestionar adecuadamente la construcción del Pedido, evitando que la Vista o el Servicio asuman responsabilidades que no les corresponden.
 
-Un Producto tiene un Inventario (1:1)
+Esto mejora la calidad arquitectónica del sistema y facilita su evolución futura.
 
-Responsabilidades del Dominio
-Pedido
-
-calcular_total()
-
-confirmar_pedido()
-
-Inventario
-
-verificar_stock(producto, cantidad)
-
-🏗 5. Arquitectura del Sistema
-
-El proyecto está organizado en capas:
-
-sportcore_app
-│
-├── application   → Service Layer
-├── domain        → Lógica del dominio (Builder)
-├── infra         → Implementaciones técnicas (Factory y pagos)
-├── models.py     → Entidades persistentes
-├── views.py      → Punto de entrada HTTP
-
-🧠 6. Patrones de Diseño Implementados
-✅ Service Layer
-
-Encapsula la lógica de negocio en PedidoService.
-
-La vista no contiene reglas de negocio.
-
-✅ Builder Pattern
-
-PedidoBuilder construye el pedido paso a paso y valida que tenga productos antes de persistirlo.
-
-Permite separar la construcción del objeto complejo del flujo principal.
-
-✅ Factory Pattern
-
-PagoFactory decide dinámicamente qué implementación de pago usar:
-
-PagoReal
-
-PagoMock
-
-Esto desacopla el dominio de detalles técnicos.
-
-🔄 7. Strangler Test
-
-El sistema está diseñado con modularidad inicial:
-
-Módulo de Ventas
-
-Cliente
-
-Pedido
-
-DetallePedido
-
-Pago
-
-Módulo de Logística
-
-Producto
-
-Inventario
-
-Esto permite que en el futuro el módulo de pagos o inventario pueda migrarse a microservicios sin afectar el núcleo del sistema.
-
-No existe una "God Class".
-Cada entidad tiene responsabilidades bien definidas.
-
-🚀 8. Cómo ejecutar el proyecto
-python -m venv venv
-venv\Scripts\activate
-pip install django
-python manage.py migrate
-python manage.py runserver
-
-
-Luego acceder a:
-
-http://127.0.0.1:8000/admin/
-
-🏁 9. Conclusión
-
-SportCore implementa una arquitectura modular basada en principios de bajo acoplamiento y alta cohesión.
-
-El sistema demuestra:
-
-Separación clara de responsabilidades
-
-Uso correcto de patrones de diseño
-
-Dominio rico
-
-Escalabilidad futura
