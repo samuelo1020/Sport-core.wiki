@@ -46,21 +46,21 @@ sequenceDiagram
     participant B as PedidoBuilder
     participant P as Pedido
 
-    V->>S: procesar_pedido(cliente_id, items)
-    S->>B: para_cliente(cliente_id)
-    
-    loop Por cada producto
-        S->>B: agregar_producto(producto, cantidad)
+    V->>S: procesar_pedido()
+    S->>B: para_cliente()
+
+    loop por cada producto
+        S->>B: agregar_producto()
     end
 
     S->>B: build()
-    B->>P: crear Pedido válido
-    B-->>S: Pedido construido
+    B-->>S: pedido construido
 
     S->>P: calcular_total()
     S->>P: confirmar_pedido()
 
-    S-->>V: Pedido creado
+    S-->>V: pedido creado
+
 
 ---
 
