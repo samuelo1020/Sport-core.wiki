@@ -37,7 +37,6 @@ El flujo de interacción entre componentes es el siguiente:
 
 ---
 
-
 ## Diagrama de Interacción
 
 ```mermaid
@@ -50,7 +49,6 @@ flowchart TD
     V --> S
     S --> B
     B --> P
-
 
 ---
 
