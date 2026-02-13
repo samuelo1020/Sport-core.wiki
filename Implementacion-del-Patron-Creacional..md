@@ -49,3 +49,81 @@ flowchart TD
     V --> S
     S --> B
     B --> P
+
+---
+
+## 🔍 Flujo Detallado
+
+### 1️⃣ Vista (ProcesarPedidoView)
+
+Responsabilidad:
+- Recibir datos del cliente.
+- Instanciar el PedidoService.
+- Retornar la respuesta HTTP.
+
+No contiene lógica de negocio.
+
+---
+
+### 2️⃣ Service Layer (PedidoService)
+
+Responsabilidad:
+- Orquestar el caso de uso.
+- Validar disponibilidad de inventario.
+- Invocar el Builder.
+- Calcular total.
+- Procesar pago.
+- Confirmar pedido.
+
+Actúa como coordinador del proceso.
+
+---
+
+### 3️⃣ Builder (PedidoBuilder)
+
+Responsabilidad:
+- Construir el Pedido paso a paso.
+- Agregar productos.
+- Crear DetallePedido.
+- Validar que el pedido tenga al menos un producto.
+- Persistir el Pedido cuando es válido.
+
+Implementa una construcción controlada del objeto complejo.
+
+---
+
+## 🧠 Justificación Técnica
+
+El objeto Pedido es considerado complejo porque:
+
+- Contiene múltiples DetallePedido.
+- Requiere validaciones antes de guardarse.
+- Involucra reglas de negocio.
+- No puede existir vacío.
+
+El uso del patrón Builder permite:
+
+- Evitar constructores con múltiples parámetros.
+- Encapsular la lógica de construcción.
+- Cumplir el principio de Responsabilidad Única.
+- Facilitar futuras extensiones del proceso de creación.
+
+---
+
+## ✅ Beneficios Obtenidos
+
+- Separación clara entre capas.
+- Bajo acoplamiento.
+- Código más limpio.
+- Mejor mantenibilidad.
+- Arquitectura preparada para evolución futura.
+- Cumplimiento de principios SOLID.
+
+---
+
+## 📌 Conclusión
+
+La implementación del patrón creacional Builder en SportCore permite gestionar adecuadamente la construcción del Pedido, evitando que la Vista o el Servicio asuman responsabilidades que no les corresponden.
+
+Esto mejora la calidad arquitectónica del sistema y facilita su evolución futura.
+
