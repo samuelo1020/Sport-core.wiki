@@ -49,7 +49,7 @@ flowchart TD
     V --> S
     S --> B
     B --> P
-
+```
 ---
 
 ## 🔍 Flujo Detallado
