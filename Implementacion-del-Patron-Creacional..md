@@ -49,9 +49,7 @@ flowchart TD
     V --> S
     S --> B
     B --> P
-
 ---
-
 ## 🔍 Flujo Detallado
 
 ### 1️⃣ Vista (ProcesarPedidoView)
